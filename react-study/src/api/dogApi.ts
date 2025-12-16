@@ -2,13 +2,11 @@ import { ImageSearchItem, ImageDetail } from '../types/dog';
 
 const BASE_URL = 'https://api.thedogapi.com/v1';
 
-// 環境変数からAPIキーを取得（Vite想定だが、Create React Appの場合はprocess.envを使用）
+// 環境変数からAPIキーを取得
+// Create React Appの場合は process.env.REACT_APP_* を使用
+// Viteの場合は import.meta.env.VITE_* を使用（型定義が必要）
 const getApiKey = (): string => {
-  // Viteの場合
-  if (typeof import.meta !== 'undefined' && import.meta.env) {
-    return import.meta.env.VITE_DOG_API_KEY || '';
-  }
-  // Create React Appの場合（フォールバック）
+  // Create React Appの場合
   if (typeof process !== 'undefined' && process.env) {
     return process.env.REACT_APP_DOG_API_KEY || '';
   }

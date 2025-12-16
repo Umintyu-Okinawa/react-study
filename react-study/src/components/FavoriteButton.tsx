@@ -3,7 +3,7 @@ import './FavoriteButton.css';
 
 interface FavoriteButtonProps {
   isFavorite: boolean;
-  onClick: () => void;
+  onClick: (e?: React.MouseEvent) => void;
 }
 
 export const FavoriteButton: React.FC<FavoriteButtonProps> = ({ isFavorite, onClick }) => {

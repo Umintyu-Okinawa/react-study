@@ -25,8 +25,10 @@ export const DogCard: React.FC<DogCardProps> = ({
     navigate(`/dogs/${image.id}`);
   };
 
-  const handleFavoriteClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleFavoriteClick = (e?: React.MouseEvent) => {
+    if (e) {
+      e.stopPropagation();
+    }
     onToggleFavorite();
   };
 
