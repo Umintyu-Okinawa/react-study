@@ -1,0 +1,23 @@
+.favorite-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: #ccc;
+  transition: transform 0.2s, color 0.2s;
+  line-height: 1;
+}
+
+.favorite-button:hover {
+  transform: scale(1.2);
+}
+
+.favorite-button.active {
+  color: #ffd700;
+}
+
+.favorite-button.active:hover {
+  color: #ffed4e;
+}
+

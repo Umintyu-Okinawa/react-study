@@ -1,28 +1,28 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { BookmarkProvider } from './contexts/BookmarkContext';
-import { AppLayout } from './layouts/AppLayout';
-import { BookmarksListPage } from './pages/BookmarksListPage';
-import { NewBookmarkPage } from './pages/NewBookmarkPage';
-import { BookmarkDetailPage } from './pages/BookmarkDetailPage';
+import { DogGalleryProvider } from './contexts/DogGalleryContext';
+import { AppLayout } from './components/AppLayout';
+import { DogsListPage } from './pages/DogsListPage';
+import { DogDetailPage } from './pages/DogDetailPage';
+import { FavoritesPage } from './pages/FavoritesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import './App.css';
 
 function App() {
   return (
-    <BookmarkProvider>
+    <DogGalleryProvider>
       <Router>
         <Routes>
-          <Route path="/" element={<Navigate to="/bookmarks" replace />} />
+          <Route path="/" element={<Navigate to="/dogs" replace />} />
           <Route element={<AppLayout />}>
-            <Route path="/bookmarks" element={<BookmarksListPage />} />
-            <Route path="/bookmarks/new" element={<NewBookmarkPage />} />
-            <Route path="/bookmarks/:id" element={<BookmarkDetailPage />} />
+            <Route path="/dogs" element={<DogsListPage />} />
+            <Route path="/dogs/:imageId" element={<DogDetailPage />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Router>
-    </BookmarkProvider>
+    </DogGalleryProvider>
   );
 }
 

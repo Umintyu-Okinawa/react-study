@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => {
     <div className="not-found-page">
       <h1>404</h1>
       <p>ページが見つかりません</p>
-      <Link to="/bookmarks" className="home-link">
+      <Link to="/dogs" className="home-link">
         一覧に戻る
       </Link>
     </div>
